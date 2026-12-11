@@ -1,0 +1,771 @@
+{
+  "schema_version": "1.0",
+  "macos_versions": [
+    {
+      "version": 12,
+      "name": "macOS 12 Monterey",
+      "short_name": "Monterey",
+      "darwin_major": 21,
+      "min_opencore": "0.7.5"
+    },
+    {
+      "version": 13,
+      "name": "macOS 13 Ventura",
+      "short_name": "Ventura",
+      "darwin_major": 22,
+      "min_opencore": "0.8.5"
+    },
+    {
+      "version": 14,
+      "name": "macOS 14 Sonoma",
+      "short_name": "Sonoma",
+      "darwin_major": 23,
+      "min_opencore": "0.9.5"
+    },
+    {
+      "version": 15,
+      "name": "macOS 15 Sequoia",
+      "short_name": "Sequoia",
+      "darwin_major": 24,
+      "min_opencore": "1.0.1"
+    },
+    {
+      "version": 26,
+      "name": "macOS 26 Tahoe",
+      "short_name": "Tahoe",
+      "darwin_major": 25,
+      "min_opencore": "1.0.5"
+    }
+  ],
+  "cpus": {
+    "intel": [
+      {
+        "codename": "Skylake",
+        "aliases": ["skylake", "6th gen", "i3-6", "i5-6", "i7-6"],
+        "native_max": 12,
+        "latest_supported_max": 14,
+        "requires_cpuid_spoof": false,
+        "kexts": [],
+        "workaround_note": "Native support ends at macOS 12 Monterey; macOS 13-14 requires Kaby Lake iGPU/SMBIOS spoof."
+      },
+      {
+        "codename": "Kaby Lake",
+        "aliases": ["kaby lake", "kabylake", "7th gen", "i3-7", "i5-7", "i7-7"],
+        "native_max": 13,
+        "latest_supported_max": 15,
+        "requires_cpuid_spoof": false,
+        "kexts": [],
+        "workaround_note": "Native support ends at macOS 13 Ventura; macOS 14-15 requires Coffee Lake SMBIOS."
+      },
+      {
+        "codename": "Coffee Lake",
+        "aliases": ["coffee lake", "coffeelake", "8th gen", "9th gen", "i3-8", "i5-8", "i7-8", "i3-9", "i5-9", "i7-9", "i9-9"],
+        "native_max": 26,
+        "latest_supported_max": 26,
+        "requires_cpuid_spoof": false,
+        "kexts": [],
+        "workaround_note": ""
+      },
+      {
+        "codename": "Comet Lake",
+        "aliases": ["comet lake", "cometlake", "10th gen", "i3-10", "i5-10", "i7-10", "i9-10"],
+        "native_max": 26,
+        "latest_supported_max": 26,
+        "requires_cpuid_spoof": false,
+        "kexts": [],
+        "workaround_note": ""
+      },
+      {
+        "codename": "Ice Lake",
+        "aliases": ["ice lake", "icelake", "1065g7", "1035g1", "1035g4", "1035g7", "1005g1"],
+        "native_max": 26,
+        "latest_supported_max": 26,
+        "requires_cpuid_spoof": false,
+        "kexts": [],
+        "workaround_note": ""
+      },
+      {
+        "codename": "Rocket Lake",
+        "aliases": ["rocket lake", "rocketlake", "11th gen", "i5-11", "i7-11", "i9-11"],
+        "native_max": 26,
+        "latest_supported_max": 26,
+        "requires_cpuid_spoof": true,
+        "kexts": [],
+        "workaround_note": "Requires Comet Lake CPUID spoof and a supported discrete GPU."
+      },
+      {
+        "codename": "Alder Lake",
+        "aliases": ["alder lake", "alderlake", "12th gen", "i3-12", "i5-12", "i7-12", "i9-12"],
+        "native_max": 26,
+        "latest_supported_max": 26,
+        "requires_cpuid_spoof": true,
+        "kexts": ["CpuTopologyRebuild"],
+        "workaround_note": "Requires Comet Lake CPUID spoof, CpuTopologyRebuild for hybrid P/E cores, and a supported dGPU."
+      },
+      {
+        "codename": "Raptor Lake",
+        "aliases": ["raptor lake", "raptorlake", "13th gen", "14th gen", "i3-13", "i5-13", "i7-13", "i9-13", "i5-14", "i7-14", "i9-14"],
+        "native_max": 26,
+        "latest_supported_max": 26,
+        "requires_cpuid_spoof": true,
+        "kexts": ["CpuTopologyRebuild"],
+        "workaround_note": "Requires Comet Lake CPUID spoof, CpuTopologyRebuild for hybrid P/E cores, and a supported dGPU."
+      }
+    ],
+    "amd": [
+      {
+        "codename": "Zen",
+        "aliases": ["zen", "ryzen", "threadripper", "family 17h", "family 19h", "family 1ah", "summit ridge", "pinnacle ridge", "matisse", "vermeer", "raphael", "granite ridge", "renoir", "cezanne", "barcelo", "picasso", "raven"],
+        "native_max": 26,
+        "latest_supported_max": 26,
+        "requires_amd_vanilla_patches": true,
+        "kexts": ["AppleMCEReporterDisabler", "RestrictEvents"],
+        "workaround_note": "Uses AMD Vanilla OpenCore kernel patches."
+      }
+    ]
+  },
+  "gpus": {
+    "1002:67DF": {
+      "name": "AMD Radeon RX 470/480/570/580/590 (Polaris)",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "1002:67EF": {
+      "name": "AMD Radeon RX 460/560 (Polaris)",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "1002:67FF": {
+      "name": "AMD Radeon RX 560D (Polaris)",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "1002:6FDF": {
+      "name": "AMD Radeon RX 580 2048SP / RX 590 GME (Polaris)",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "1002:687F": {
+      "name": "AMD Radeon RX Vega 56/64",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "1002:66AF": {
+      "name": "AMD Radeon VII (Vega 20)",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "1002:731F": {
+      "name": "AMD Radeon RX 5600 XT / 5700 / 5700 XT (Navi 10)",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": ["agdpmod=pikera"]
+    },
+    "1002:7340": {
+      "name": "AMD Radeon RX 5500 / 5500 XT (Navi 14)",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": ["agdpmod=pikera"]
+    },
+    "1002:73BF": {
+      "name": "AMD Radeon RX 6800 / 6800 XT / 6900 XT (Navi 21)",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": ["agdpmod=pikera"]
+    },
+    "1002:73A5": {
+      "name": "AMD Radeon RX 6950 XT (Navi 21)",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": ["agdpmod=pikera"]
+    },
+    "1002:73DF": {
+      "name": "AMD Radeon RX 6700 / 6700 XT / 6750 XT (Navi 22)",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["NootRX"],
+      "boot_args": [],
+      "workaround_note": "Uses NootRX instead of WhateverGreen."
+    },
+    "1002:73FF": {
+      "name": "AMD Radeon RX 6600 / 6600 XT (Navi 23)",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": ["agdpmod=pikera"]
+    },
+    "1002:73EF": {
+      "name": "AMD Radeon RX 6650 XT (Navi 23)",
+      "vendor": "AMD",
+      "is_dgpu": true,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["NootRX"],
+      "boot_args": [],
+      "workaround_note": "Uses NootRX or device-id spoof to 73FF."
+    },
+    "1002:1636": {
+      "name": "AMD Radeon Vega iGPU (Renoir)",
+      "vendor": "AMD",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 15,
+      "latest_supported_max": 26,
+      "kexts": ["NootedRed"],
+      "boot_args": [],
+      "workaround_note": "Uses NootedRed (do not combine with WhateverGreen)."
+    },
+    "1002:1638": {
+      "name": "AMD Radeon Vega iGPU (Cezanne/Barcelo)",
+      "vendor": "AMD",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 15,
+      "latest_supported_max": 26,
+      "kexts": ["NootedRed"],
+      "boot_args": [],
+      "workaround_note": "Uses NootedRed (do not combine with WhateverGreen)."
+    },
+    "1002:15D8": {
+      "name": "AMD Radeon Vega iGPU (Picasso)",
+      "vendor": "AMD",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 15,
+      "latest_supported_max": 26,
+      "kexts": ["NootedRed"],
+      "boot_args": [],
+      "workaround_note": "Uses NootedRed (do not combine with WhateverGreen)."
+    },
+    "8086:1912": {
+      "name": "Intel HD Graphics 530 (Skylake Desktop)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 12,
+      "latest_supported_max": 14,
+      "kexts": ["WhateverGreen"],
+      "boot_args": [],
+      "workaround_note": "Native support ends at macOS 12 Monterey; macOS 13-14 requires Kaby Lake framebuffer spoof."
+    },
+    "8086:1916": {
+      "name": "Intel HD Graphics 520 (Skylake Mobile)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 12,
+      "latest_supported_max": 14,
+      "kexts": ["WhateverGreen"],
+      "boot_args": [],
+      "workaround_note": "Native support ends at macOS 12 Monterey; macOS 13-14 requires Kaby Lake framebuffer spoof."
+    },
+    "8086:191B": {
+      "name": "Intel HD Graphics 530 (Skylake Mobile)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 12,
+      "latest_supported_max": 14,
+      "kexts": ["WhateverGreen"],
+      "boot_args": [],
+      "workaround_note": "Native support ends at macOS 12 Monterey; macOS 13-14 requires Kaby Lake framebuffer spoof."
+    },
+    "8086:5912": {
+      "name": "Intel HD Graphics 630 (Kaby Lake Desktop)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 13,
+      "latest_supported_max": 15,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:5916": {
+      "name": "Intel HD Graphics 620 (Kaby Lake Mobile)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 13,
+      "latest_supported_max": 15,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:5917": {
+      "name": "Intel UHD Graphics 620 (Kaby Lake-R Mobile)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:591B": {
+      "name": "Intel HD Graphics 630 (Kaby Lake Mobile)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 13,
+      "latest_supported_max": 15,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:3E92": {
+      "name": "Intel UHD Graphics 630 (Coffee Lake Desktop)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:3E9B": {
+      "name": "Intel UHD Graphics 630 (Coffee Lake Mobile)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:3E98": {
+      "name": "Intel UHD Graphics 630 (Coffee Lake-R Desktop)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:3EA0": {
+      "name": "Intel UHD Graphics 620 (Whiskey Lake Mobile)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:9BC5": {
+      "name": "Intel UHD Graphics 630 (Comet Lake Desktop)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:9BC8": {
+      "name": "Intel UHD Graphics 630 (Comet Lake Desktop)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:9B41": {
+      "name": "Intel UHD Graphics (Comet Lake Mobile)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:8A52": {
+      "name": "Intel Iris Plus Graphics G7 (Ice Lake)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:8A56": {
+      "name": "Intel UHD Graphics G1 (Ice Lake)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": true,
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kexts": ["WhateverGreen"],
+      "boot_args": []
+    },
+    "8086:4C8A": {
+      "name": "Intel UHD Graphics 750 (Rocket Lake)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": false,
+      "native_max": null,
+      "latest_supported_max": null,
+      "kexts": [],
+      "boot_args": [],
+      "workaround_note": "Intel 11th+ Gen iGPUs are unsupported in macOS; requires a supported AMD discrete GPU."
+    },
+    "8086:4680": {
+      "name": "Intel UHD Graphics 770 (Alder Lake)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": false,
+      "native_max": null,
+      "latest_supported_max": null,
+      "kexts": [],
+      "boot_args": [],
+      "workaround_note": "Intel 12th+ Gen iGPUs are unsupported in macOS; requires a supported AMD discrete GPU."
+    },
+    "8086:A780": {
+      "name": "Intel UHD Graphics 770 (Raptor Lake)",
+      "vendor": "Intel",
+      "is_dgpu": false,
+      "supported": false,
+      "native_max": null,
+      "latest_supported_max": null,
+      "kexts": [],
+      "boot_args": [],
+      "workaround_note": "Intel 13th/14th Gen iGPUs are unsupported in macOS; requires a supported AMD discrete GPU."
+    }
+  },
+  "gpu_vendor_fallbacks": {
+    "10DE": {
+      "name": "NVIDIA Discrete GPU",
+      "vendor": "NVIDIA",
+      "is_dgpu": true,
+      "supported": false,
+      "native_max": null,
+      "latest_supported_max": null,
+      "disable_boot_arg": "-wegnoegpu",
+      "workaround_note": "NVIDIA RTX/GTX GPUs lack native macOS drivers; auto-disabled via -wegnoegpu when a supported iGPU is present."
+    }
+  },
+  "wifi": {
+    "8086:2723": {
+      "name": "Intel Wi-Fi 6 AX200",
+      "vendor": "Intel",
+      "supported": true,
+      "native_max": 14,
+      "latest_supported_max": 26,
+      "native_kexts": ["AirportItlwm", "IntelBluetoothFirmware"],
+      "latest_kexts": ["itlwm", "IntelBluetoothFirmware"],
+      "workaround_note": "Native AirportItlwm supports up to macOS 14 Sonoma; macOS 15+ requires itlwm + HeliPort."
+    },
+    "8086:06F0": {
+      "name": "Intel Wi-Fi 6 AX201",
+      "vendor": "Intel",
+      "supported": true,
+      "native_max": 14,
+      "latest_supported_max": 26,
+      "native_kexts": ["AirportItlwm", "IntelBluetoothFirmware"],
+      "latest_kexts": ["itlwm", "IntelBluetoothFirmware"],
+      "workaround_note": "Native AirportItlwm supports up to macOS 14 Sonoma; macOS 15+ requires itlwm + HeliPort."
+    },
+    "8086:A0F0": {
+      "name": "Intel Wi-Fi 6 AX201 (Tiger Lake)",
+      "vendor": "Intel",
+      "supported": true,
+      "native_max": 14,
+      "latest_supported_max": 26,
+      "native_kexts": ["AirportItlwm", "IntelBluetoothFirmware"],
+      "latest_kexts": ["itlwm", "IntelBluetoothFirmware"],
+      "workaround_note": "Native AirportItlwm supports up to macOS 14 Sonoma; macOS 15+ requires itlwm + HeliPort."
+    },
+    "8086:2725": {
+      "name": "Intel Wi-Fi 6E AX210",
+      "vendor": "Intel",
+      "supported": true,
+      "native_max": 14,
+      "latest_supported_max": 26,
+      "native_kexts": ["AirportItlwm", "IntelBluetoothFirmware"],
+      "latest_kexts": ["itlwm", "IntelBluetoothFirmware"],
+      "workaround_note": "Native AirportItlwm supports up to macOS 14 Sonoma; macOS 15+ requires itlwm + HeliPort."
+    },
+    "8086:51F0": {
+      "name": "Intel Wi-Fi 6E AX211",
+      "vendor": "Intel",
+      "supported": true,
+      "native_max": 14,
+      "latest_supported_max": 26,
+      "native_kexts": ["AirportItlwm", "IntelBluetoothFirmware"],
+      "latest_kexts": ["itlwm", "IntelBluetoothFirmware"],
+      "workaround_note": "Native AirportItlwm supports up to macOS 14 Sonoma; macOS 15+ requires itlwm + HeliPort."
+    },
+    "8086:7AF0": {
+      "name": "Intel Wi-Fi 6E AX211 (Raptor Lake)",
+      "vendor": "Intel",
+      "supported": true,
+      "native_max": 14,
+      "latest_supported_max": 26,
+      "native_kexts": ["AirportItlwm", "IntelBluetoothFirmware"],
+      "latest_kexts": ["itlwm", "IntelBluetoothFirmware"],
+      "workaround_note": "Native AirportItlwm supports up to macOS 14 Sonoma; macOS 15+ requires itlwm + HeliPort."
+    },
+    "8086:2526": {
+      "name": "Intel Wireless-AC 9260",
+      "vendor": "Intel",
+      "supported": true,
+      "native_max": 14,
+      "latest_supported_max": 26,
+      "native_kexts": ["AirportItlwm", "IntelBluetoothFirmware"],
+      "latest_kexts": ["itlwm", "IntelBluetoothFirmware"],
+      "workaround_note": "Native AirportItlwm supports up to macOS 14 Sonoma; macOS 15+ requires itlwm + HeliPort."
+    },
+    "8086:9DF0": {
+      "name": "Intel Wireless-AC 9560",
+      "vendor": "Intel",
+      "supported": true,
+      "native_max": 14,
+      "latest_supported_max": 26,
+      "native_kexts": ["AirportItlwm", "IntelBluetoothFirmware"],
+      "latest_kexts": ["itlwm", "IntelBluetoothFirmware"],
+      "workaround_note": "Native AirportItlwm supports up to macOS 14 Sonoma; macOS 15+ requires itlwm + HeliPort."
+    },
+    "8086:A370": {
+      "name": "Intel Wireless-AC 9560 (Cannon Lake)",
+      "vendor": "Intel",
+      "supported": true,
+      "native_max": 14,
+      "latest_supported_max": 26,
+      "native_kexts": ["AirportItlwm", "IntelBluetoothFirmware"],
+      "latest_kexts": ["itlwm", "IntelBluetoothFirmware"],
+      "workaround_note": "Native AirportItlwm supports up to macOS 14 Sonoma; macOS 15+ requires itlwm + HeliPort."
+    },
+    "8086:24FD": {
+      "name": "Intel Dual Band Wireless-AC 8265",
+      "vendor": "Intel",
+      "supported": true,
+      "native_max": 14,
+      "latest_supported_max": 26,
+      "native_kexts": ["AirportItlwm", "IntelBluetoothFirmware"],
+      "latest_kexts": ["itlwm", "IntelBluetoothFirmware"],
+      "workaround_note": "Native AirportItlwm supports up to macOS 14 Sonoma; macOS 15+ requires itlwm + HeliPort."
+    },
+    "8086:24F3": {
+      "name": "Intel Dual Band Wireless-AC 8260",
+      "vendor": "Intel",
+      "supported": true,
+      "native_max": 14,
+      "latest_supported_max": 26,
+      "native_kexts": ["AirportItlwm", "IntelBluetoothFirmware"],
+      "latest_kexts": ["itlwm", "IntelBluetoothFirmware"],
+      "workaround_note": "Native AirportItlwm supports up to macOS 14 Sonoma; macOS 15+ requires itlwm + HeliPort."
+    },
+    "14E4:43A0": {
+      "name": "Broadcom BCM4360 / Fenvi T919",
+      "vendor": "Broadcom",
+      "supported": true,
+      "native_max": 13,
+      "latest_supported_max": 15,
+      "native_kexts": [],
+      "latest_kexts": [],
+      "workaround_note": "Native AirDrop/Continuity up to macOS 13 Ventura; macOS 14+ requires OCLP root patches."
+    },
+    "14E4:43BA": {
+      "name": "Broadcom BCM43602CS",
+      "vendor": "Broadcom",
+      "supported": true,
+      "native_max": 13,
+      "latest_supported_max": 15,
+      "native_kexts": [],
+      "latest_kexts": [],
+      "workaround_note": "Native AirDrop/Continuity up to macOS 13 Ventura; macOS 14+ requires OCLP root patches."
+    },
+    "14E4:43A3": {
+      "name": "Broadcom BCM4350",
+      "vendor": "Broadcom",
+      "supported": true,
+      "native_max": 13,
+      "latest_supported_max": 15,
+      "native_kexts": ["AirportBrcmFixup"],
+      "latest_kexts": ["AirportBrcmFixup"],
+      "workaround_note": "Native support up to macOS 13 Ventura; macOS 14+ requires OCLP root patches."
+    },
+    "14E4:43B1": {
+      "name": "Broadcom BCM4352 (DW1560)",
+      "vendor": "Broadcom",
+      "supported": true,
+      "native_max": 13,
+      "latest_supported_max": 15,
+      "native_kexts": ["AirportBrcmFixup"],
+      "latest_kexts": ["AirportBrcmFixup"],
+      "workaround_note": "Native support up to macOS 13 Ventura; macOS 14+ requires OCLP root patches."
+    }
+  },
+  "ethernet": {
+    "8086:15B8": { "name": "Intel I219-V", "kext": "IntelMausi" },
+    "8086:15BC": { "name": "Intel I219-V (7)", "kext": "IntelMausi" },
+    "8086:15FA": { "name": "Intel I219-V (12)", "kext": "IntelMausi" },
+    "8086:1539": { "name": "Intel I211", "kext": "SmallTreeIntel82576" },
+    "8086:15F3": { "name": "Intel I225-V 2.5GbE", "kext": "AppleIGC" },
+    "8086:125C": { "name": "Intel I226-V 2.5GbE", "kext": "AppleIGC" },
+    "10EC:8168": { "name": "Realtek RTL8111/8168 GbE", "kext": "RealtekRTL8111" },
+    "10EC:8125": { "name": "Realtek RTL8125 2.5GbE", "kext": "LucyRTL8125Ethernet" },
+    "10EC:8136": { "name": "Realtek RTL810xE", "kext": "RealtekRTL8100" }
+  },
+  "audio": {
+    "realtek_hda": {
+      "vendor_ids": ["10EC"],
+      "codec_prefixes": ["ALC2", "ALC6", "ALC8", "ALC11", "ALC12"],
+      "native_max": 15,
+      "latest_supported_max": 26,
+      "kext": "AppleALC",
+      "workaround_note": "AppleALC supports onboard Realtek HDA natively up to macOS 15 Sequoia; macOS 26 Tahoe dropped AppleHDA."
+    },
+    "usb_audio": {
+      "codec_prefixes": ["ALC4080", "ALC4082"],
+      "native_max": 26,
+      "latest_supported_max": 26,
+      "kext": null,
+      "workaround_note": ""
+    },
+    "generic_hda": {
+      "native_max": 15,
+      "latest_supported_max": 26,
+      "kext": "AppleALC",
+      "workaround_note": "Onboard HDA audio via AppleALC supports up to macOS 15 Sequoia."
+    }
+  },
+  "smbios_profiles": [
+    {
+      "model": "MacPro7,1",
+      "platform": "desktop",
+      "cpu_vendors": ["amd", "intel"],
+      "requires_dgpu": true,
+      "min_macos": 12,
+      "max_macos": 26,
+      "extra_kexts": ["RestrictEvents"]
+    },
+    {
+      "model": "iMac20,1",
+      "platform": "desktop",
+      "cpu_vendors": ["intel"],
+      "requires_dgpu": false,
+      "min_macos": 12,
+      "max_macos": 26,
+      "extra_kexts": []
+    },
+    {
+      "model": "iMac19,1",
+      "platform": "desktop",
+      "cpu_vendors": ["intel"],
+      "requires_dgpu": false,
+      "min_macos": 12,
+      "max_macos": 15,
+      "extra_kexts": []
+    },
+    {
+      "model": "iMacPro1,1",
+      "platform": "desktop",
+      "cpu_vendors": ["amd", "intel"],
+      "requires_dgpu": true,
+      "min_macos": 12,
+      "max_macos": 15,
+      "extra_kexts": []
+    },
+    {
+      "model": "MacBookPro16,1",
+      "platform": "laptop",
+      "cpu_vendors": ["intel"],
+      "requires_dgpu": false,
+      "min_macos": 12,
+      "max_macos": 26,
+      "extra_kexts": []
+    },
+    {
+      "model": "MacBookPro16,3",
+      "platform": "laptop",
+      "cpu_vendors": ["amd", "intel"],
+      "requires_dgpu": false,
+      "min_macos": 12,
+      "max_macos": 26,
+      "extra_kexts": []
+    },
+    {
+      "model": "MacBookPro15,2",
+      "platform": "laptop",
+      "cpu_vendors": ["intel"],
+      "requires_dgpu": false,
+      "min_macos": 12,
+      "max_macos": 15,
+      "extra_kexts": []
+    },
+    {
+      "model": "MacBookPro14,1",
+      "platform": "laptop",
+      "cpu_vendors": ["intel"],
+      "requires_dgpu": false,
+      "min_macos": 12,
+      "max_macos": 13,
+      "extra_kexts": []
+    },
+    {
+      "model": "MacBookPro13,1",
+      "platform": "laptop",
+      "cpu_vendors": ["intel"],
+      "requires_dgpu": false,
+      "min_macos": 12,
+      "max_macos": 12,
+      "extra_kexts": []
+    }
+  ]
+}

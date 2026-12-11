@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "common": {
+    "disable": [
+      "Fast Boot",
+      "Secure Boot",
+      "Serial/COM Port",
+      "Parallel Port",
+      "CSM (Compatibility Support Module)",
+      "Intel SGX",
+      "CFG Lock (if visible; otherwise handled via AppleXcpmCfgLock quirk)"
+    ],
+    "enable": [
+      "VT-x / AMD-V (SVM Mode)",
+      "Above 4G Decoding",
+      "Hyper-Threading / SMT",
+      "Execute Disable Bit",
+      "EHCI/XHCI Hand-off",
+      "OS Type: Windows 8.1/10 UEFI Mode (or Other OS)",
+      "SATA Mode: AHCI"
+    ]
+  },
+  "brands": {
+    "ASUS": {
+      "bios_key": "F2 or Delete",
+      "notes": "Switch to Advanced Mode (F7) to locate all settings.",
+      "settings": [
+        { "path": "Boot -> Secure Boot -> OS Type", "value": "Other OS" },
+        { "path": "Boot -> Fast Boot", "value": "Disabled" },
+        { "path": "Boot -> CSM -> Launch CSM", "value": "Disabled" },
+        { "path": "Advanced -> System Agent (SA) Configuration -> Above 4G Decoding", "value": "Enabled" },
+        { "path": "Advanced -> System Agent (SA) Configuration -> VT-d", "value": "Enabled (with DisableIoMapper if needed)" },
+        { "path": "Advanced -> PCI Subsystem Settings -> Re-Size BAR Support", "value": "Disabled" },
+        { "path": "Advanced -> USB Configuration -> XHCI Hand-off", "value": "Enabled" },
+        { "path": "Advanced -> CPU Configuration -> CFG Lock", "value": "Disabled (if present)" }
+      ]
+    },
+    "MSI": {
+      "bios_key": "Delete",
+      "notes": "Press F7 to enter Advanced Mode.",
+      "settings": [
+        { "path": "Settings -> Advanced -> Windows OS Configuration -> BIOS UEFI/CSM Mode", "value": "UEFI" },
+        { "path": "Settings -> Advanced -> Windows OS Configuration -> Secure Boot", "value": "Disabled" },
+        { "path": "Settings -> Boot -> Fast Boot", "value": "Disabled" },
+        { "path": "Settings -> Advanced -> PCIe/PCI Subsystem Settings -> Above 4G memory/Crypto Currency mining", "value": "Enabled" },
+        { "path": "Settings -> Advanced -> PCIe/PCI Subsystem Settings -> Re-Size BAR Support", "value": "Disabled" },
+        { "path": "Settings -> Advanced -> USB Configuration -> XHCI Hand-off", "value": "Enabled" },
+        { "path": "OC -> CPU Features -> CFG Lock", "value": "Disabled" }
+      ]
+    },
+    "Gigabyte": {
+      "bios_key": "Delete",
+      "notes": "Press F2 to switch between Easy Mode and Advanced Mode.",
+      "settings": [
+        { "path": "Boot -> Fast Boot", "value": "Disabled" },
+        { "path": "Boot -> CSM Support", "value": "Disabled" },
+        { "path": "Boot -> Secure Boot -> Secure Boot Enable", "value": "Disabled" },
+        { "path": "Settings -> IO Ports -> Above 4G Decoding", "value": "Enabled" },
+        { "path": "Settings -> IO Ports -> Re-Size BAR Support", "value": "Disabled" },
+        { "path": "Settings -> IO Ports -> XHCI Hand-off", "value": "Enabled" },
+        { "path": "Settings -> IO Ports -> Super IO Configuration -> Serial Port", "value": "Disabled" },
+        { "path": "Tweaker -> Advanced CPU Settings -> CFG Lock", "value": "Disabled" }
+      ]
+    },
+    "ASRock": {
+      "bios_key": "F2 or Delete",
+      "notes": "Press F6 for Advanced Mode.",
+      "settings": [
+        { "path": "Security -> Secure Boot", "value": "Disabled" },
+        { "path": "Boot -> Fast Boot", "value": "Disabled" },
+        { "path": "Boot -> CSM", "value": "Disabled" },
+        { "path": "Advanced -> Chipset Configuration -> Above 4G Decoding", "value": "Enabled" },
+        { "path": "Advanced -> Chipset Configuration -> C.A.M. (Clever Access Memory / Resizable BAR)", "value": "Disabled" },
+        { "path": "Advanced -> USB Configuration -> XHCI Hand-off", "value": "Enabled" },
+        { "path": "Advanced -> CPU Configuration -> CFG Lock", "value": "Disabled" }
+      ]
+    },
+    "Dell/HP": {
+      "bios_key": "F2 (Dell) or F10/ESC (HP)",
+      "notes": "OEM BIOSes often hide CFG Lock and DVMT Pre-Alloc; HackiForge enables AppleXcpmCfgLock automatically.",
+      "settings": [
+        { "path": "Boot Sequence / Boot Options -> Boot List Option", "value": "UEFI" },
+        { "path": "Secure Boot -> Secure Boot Enable", "value": "Disabled" },
+        { "path": "System Configuration -> SATA Operation", "value": "AHCI (not RAID On)" },
+        { "path": "POST Behavior -> Fastboot", "value": "Thorough / Disabled" },
+        { "path": "Virtualization Support -> Virtualization", "value": "Enabled" }
+      ]
+    }
+  }
+}

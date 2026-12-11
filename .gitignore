@@ -1,0 +1,27 @@
+# Runtime caches & generated outputs
+cache/
+EFI/
+*.exe
+
+# Build & packaging artifacts
+build/
+dist/
+*.spec
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

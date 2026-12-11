@@ -1,0 +1,42 @@
+{
+  "CPU": {
+    "Processor Name": "AMD Ryzen 5 5600X 6-Core Processor",
+    "Manufacturer": "AuthenticAMD",
+    "Codename": "Vermeer",
+    "Core Count": 6,
+    "Thread Count": 12
+  },
+  "Motherboard": {
+    "Name": "MSI MAG B550 TOMAHAWK",
+    "Manufacturer": "MSI",
+    "Chipset": "AMD B550",
+    "Platform": "Desktop"
+  },
+  "GPU": {
+    "AMD Radeon RX 6600 XT": {
+      "Manufacturer": "AMD",
+      "Device ID": "1002-73FF",
+      "Device Type": "Discrete GPU",
+      "PCI Path": "PciRoot(0x0)/Pci(0x3,0x1)/Pci(0x0,0x0)"
+    }
+  },
+  "Network": {
+    "Broadcom BCM4360 802.11ac Wireless Network Adapter (Fenvi T919)": {
+      "Manufacturer": "Broadcom",
+      "Device ID": "14E4-43A0",
+      "Bus Type": "Wireless"
+    },
+    "Realtek Gaming 2.5GbE Family Controller": {
+      "Manufacturer": "Realtek",
+      "Device ID": "10EC-8125",
+      "Bus Type": "PCI"
+    }
+  },
+  "Sound": {
+    "Realtek ALC897 Audio": {
+      "Manufacturer": "Realtek",
+      "Device ID": "10EC-0897",
+      "Codec": "ALC897"
+    }
+  }
+}

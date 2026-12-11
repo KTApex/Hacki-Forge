@@ -1,0 +1,36 @@
+{
+  "CPU": {
+    "Processor Name": "AMD Ryzen 7 5800X 8-Core Processor",
+    "Manufacturer": "AuthenticAMD",
+    "Codename": "Vermeer",
+    "Core Count": 8,
+    "Thread Count": 16
+  },
+  "Motherboard": {
+    "Name": "Gigabyte B550 AORUS ELITE V2",
+    "Manufacturer": "Gigabyte",
+    "Chipset": "AMD B550",
+    "Platform": "Desktop"
+  },
+  "GPU": {
+    "NVIDIA GeForce RTX 4070": {
+      "Manufacturer": "NVIDIA",
+      "Device ID": "10DE-2786",
+      "Device Type": "Discrete GPU"
+    }
+  },
+  "Network": {
+    "Realtek PCIe 2.5GbE Family Controller": {
+      "Manufacturer": "Realtek",
+      "Device ID": "10EC-8125",
+      "Bus Type": "PCI"
+    }
+  },
+  "Sound": {
+    "Realtek ALC1200 Audio": {
+      "Manufacturer": "Realtek",
+      "Device ID": "10EC-1200",
+      "Codec": "ALC1200"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "source": "OpenCorePkg macrecovery.py / Dortania OpenCore Install Guide",
+  "versions": {
+    "12": {
+      "name": "macOS 12 Monterey",
+      "board_id": "Mac-E43C1C25D4880AD6",
+      "mlb": "00000000000000000",
+      "os_type": "default",
+      "macrecovery_args": ["-b", "Mac-E43C1C25D4880AD6", "-m", "00000000000000000", "download"]
+    },
+    "13": {
+      "name": "macOS 13 Ventura",
+      "board_id": "Mac-4B682C642B45593E",
+      "mlb": "00000000000000000",
+      "os_type": "default",
+      "macrecovery_args": ["-b", "Mac-4B682C642B45593E", "-m", "00000000000000000", "download"]
+    },
+    "14": {
+      "name": "macOS 14 Sonoma",
+      "board_id": "Mac-226CB3C6A851A671",
+      "mlb": "00000000000000000",
+      "os_type": "latest",
+      "macrecovery_args": ["-b", "Mac-226CB3C6A851A671", "-m", "00000000000000000", "-os", "latest", "download"]
+    },
+    "15": {
+      "name": "macOS 15 Sequoia",
+      "board_id": "Mac-937A206F2EE63C01",
+      "mlb": "00000000000000000",
+      "os_type": "latest",
+      "macrecovery_args": ["-b", "Mac-937A206F2EE63C01", "-m", "00000000000000000", "-os", "latest", "download"]
+    },
+    "26": {
+      "name": "macOS 26 Tahoe",
+      "board_id": "Mac-CFF7D910A743CAAF",
+      "mlb": "00000000000000000",
+      "os_type": "latest",
+      "macrecovery_args": ["-b", "Mac-CFF7D910A743CAAF", "-m", "00000000000000000", "-os", "latest", "download"]
+    }
+  }
+}
