@@ -469,6 +469,25 @@ class MainWindow(QMainWindow):
     def _start_usb_flash(self, disk_number: int) -> None:
         if not self.report or not self.report.selected_macos or not self.build_result:
             return
+
+        from core.usb_creator import USBCreator
+
+        if not USBCreator.is_admin():
+            reply = QMessageBox.question(
+                self,
+                "Administrator Privileges Required",
+                (
+                    "Formatting a USB drive requires Windows Administrator privileges.\n\n"
+                    "Would you like to relaunch HackiForge as Administrator now?\n"
+                    "(Any downloaded recovery image in ./cache/ will be reused automatically.)"
+                ),
+                QMessageBox.Yes | QMessageBox.No,
+                QMessageBox.Yes,
+            )
+            if reply == QMessageBox.Yes:
+                self._relaunch_as_admin()
+            return
+
         self.usb_page.set_busy(True, f"Downloading recovery & flashing Disk {disk_number}…")
         worker = USBFlashWorker(
             disk_number=disk_number,
@@ -483,6 +502,26 @@ class MainWindow(QMainWindow):
         worker.error.connect(lambda err: self._on_usb_error("USB Creation Failed", err))
         self._track_worker(worker)
         worker.start()
+
+    def _relaunch_as_admin(self) -> None:
+        import ctypes
+
+        if getattr(sys, "frozen", False):
+            exe = sys.executable
+            params = ""
+        else:
+            exe = sys.executable
+            params = f'"{Path(sys.argv[0]).resolve()}"'
+
+        rc = ctypes.windll.shell32.ShellExecuteW(None, "runas", exe, params, str(Path.cwd()), 1)
+        if rc > 32:
+            QApplication.quit()
+        else:
+            QMessageBox.warning(
+                self,
+                "Elevation Cancelled",
+                "Please right-click HackiForge.exe (or your terminal) and choose 'Run as administrator'.",
+            )
 
     def _on_usb_flashed(self, result: USBCreationResult) -> None:
         self.usb_page.set_busy(False, result.message)

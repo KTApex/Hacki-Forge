@@ -88,7 +88,7 @@ class UsbPage(QWidget):
         card_layout.addLayout(picker_row)
 
         action_row = QHBoxLayout()
-        self.flash_btn = QPushButton("⚡  Download Recovery & Format USB")
+        self.flash_btn = QPushButton("⚡  Download Recovery && Format USB")
         self.flash_btn.setProperty("class", "DangerButton")
         self.flash_btn.setEnabled(False)
         self.flash_btn.clicked.connect(self._confirm_and_flash)

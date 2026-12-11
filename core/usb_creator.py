@@ -133,14 +133,9 @@ class USBCreator:
         macos_version: int,
         output_dir: Path | str,
         timeout: int = 1800,
+        force: bool = False,
     ) -> Path:
         """Run macrecovery.py to download BaseSystem/RecoveryImage + chunklist."""
-        script = self.resolve_macrecovery()
-        if not script:
-            raise USBCreationError(
-                "macrecovery.py not found. Download OpenCorePkg assets first."
-            )
-
         out_root = Path(output_dir)
         recovery_dir = (
             out_root
@@ -148,6 +143,21 @@ class USBCreator:
             else out_root / "com.apple.recovery.boot"
         )
         recovery_dir.mkdir(parents=True, exist_ok=True)
+
+        has_cached_dmg = any(
+            (recovery_dir / name).exists()
+            for name in ("BaseSystem.dmg", "RecoveryImage.dmg")
+        )
+        has_cached_chunklist = any(recovery_dir.glob("*.chunklist"))
+        if not force and has_cached_dmg and has_cached_chunklist:
+            self._log(f"[recovery] Reusing cached recovery image in {recovery_dir}")
+            return recovery_dir
+
+        script = self.resolve_macrecovery()
+        if not script:
+            raise USBCreationError(
+                "macrecovery.py not found. Download OpenCorePkg assets first."
+            )
 
         cmd = self.build_macrecovery_command(macos_version, recovery_dir, script)
         self._log(f"[recovery] Running: {' '.join(cmd)}")

@@ -74,7 +74,7 @@ class BuildPage(QWidget):
         btn_row = QHBoxLayout()
         btn_row.setSpacing(12)
 
-        self.generate_btn = QPushButton("⚙  Generate & Validate EFI")
+        self.generate_btn = QPushButton("⚙  Generate && Validate EFI")
         self.generate_btn.setProperty("class", "PrimaryButton")
         self.generate_btn.setEnabled(False)
         self.generate_btn.clicked.connect(self.build_efi_requested.emit)
